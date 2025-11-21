@@ -33,3 +33,18 @@ Adding tasks: Type text into the input and click "Add Task" — index.js creates
 Toggling tasks: Click on any task <li> to toggle its completed state. A completed task gains the .completed class and appears crossed out and grey.
 Removing completed tasks: The code includes removeCompletedTasks() but there is no visible control in the UI to trigger it; you would need to add a button and call that method.
 Initial state: The list begins with one item "Learn Javascript".
+
+
+Event-driven programming in JavaScript:
+
+Event Binding Happens Dynamically:
+During execution of the script (such as in renderTasks() or when a new task is added), the onclick listeners are bound dynamically to each <li> element, pointing to toggleTask(index).
+
+Waiting for User Input:
+Event handlers like onclick allow JavaScript to "pause" after attaching listeners and wait for user actions. When a user clicks an <li> item, the browser knows that the corresponding onclick function must run.
+
+Each <li> Is Smartly Mapped to Correct Task Index:
+The index variable is defined by renderTasks() during its iteration. Even if you dynamically remove, add, or re-render tasks, the correct index still maps to the correct task in the tasks array.
+
+Re-render Ensures Continuity:
+Each run of renderTasks() clears old <li> elements from the DOM and creates new ones (even for existing tasks). During this re-creation, the onclick listeners are reattached to the new <li> elements, preserving functionality.
